@@ -128,4 +128,14 @@ describe('FilterPanel +/− controls', () => {
 		// would also accept e.g. "10").
 		expect(within(row as HTMLElement).getByText('0')).toBeInTheDocument();
 	});
+	test('shows 0 in the Filters header count badge when no filters are active', () => {
+		const onFilterChange = vi.fn();
+		render(<FilterPanel config={config} facets={facets} filters={{}} onFilterChange={onFilterChange} />);
+
+		const heading = screen.getByRole('heading', { name: 'Filters' });
+		const header = heading.closest('div');
+		expect(header).not.toBeNull();
+		expect(within(header as HTMLElement).getByText('0')).toBeInTheDocument();
+		expect(screen.queryByTitle('Reset all filters')).not.toBeInTheDocument();
+	});
 });

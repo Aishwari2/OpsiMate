@@ -267,14 +267,20 @@ export const FilterPanel = ({
 
 	return (
 		<div className={cn('h-full flex flex-col', className)}>
-			<div className="flex items-center justify-between p-3 border-b border-border">
+			<div className="flex items-center justify-between p-3 h-12 border-b border-border">
 				<div className="flex items-center gap-2">
 					<h3 className="text-sm font-semibold text-foreground">Filters</h3>
-					{activeFilterCount > 0 && (
-						<Badge variant="outline" className="text-xs px-1.5 py-0 bg-muted/50 border-muted-foreground/20">
-							{activeFilterCount}
-						</Badge>
-					)}
+					<Badge
+						variant="outline"
+						className={cn(
+							'text-xs px-1.5 py-0 border-muted-foreground/20',
+							activeFilterCount > 0
+								? 'bg-muted/50 text-foreground'
+								: 'bg-muted/30 text-muted-foreground'
+						)}
+					>
+						{activeFilterCount}
+					</Badge>
 				</div>
 				{activeFilterCount > 0 && (
 					<Button
